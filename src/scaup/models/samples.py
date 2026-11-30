@@ -8,6 +8,26 @@ from ..utils.models import BaseExternal, BaseModelWithNameValidator
 
 STRATEGY_OPTION_MAP = {"Better Than": "all", "Best N": "best", "None": None}
 
+# Grid fields from the sample form, in the order they are written to BLSample.support
+GRID_SUPPORT_FIELDS = ("supportMaterial", "foil", "mesh", "hole")
+SUPPORT_MAX_LENGTH = 255
+
+
+def build_support(details: dict[str, Any]) -> str | None:
+    """Join a grid's material, foil, mesh and hole size into one line for
+    BLSample.support, e.g. 'Quantifoil gold, Holey carbon, 300 mesh, R 1.2/1.3'"""
+    if "film" in details and "supportMaterial" not in details:
+        # Before October 2024 the form saved the material as 'foil' and the foil as 'film'
+        details = {**details, "supportMaterial": details.get("foil"), "foil": details.get("film")}
+
+    parts = []
+    for key in GRID_SUPPORT_FIELDS:
+        value = details.get(key)
+        if value is None or value == "":
+            continue
+        parts.append(f"{value} mesh" if key == "mesh" else str(value))
+    return ", ".join(parts)[:SUPPORT_MAX_LENGTH] or None
+
 
 @dataclass(slots=True)
 class InnerAlias(AliasChoices):
@@ -69,16 +89,25 @@ class SampleExternal(BaseExternal):
     subLocation: Optional[int]
     location: Optional[int]
     name: str
+    support: Optional[str] = None
     crystal: dict | None = None
     diffractionPlan: dict | None = None
 
     @model_validator(mode="before")
     @classmethod
     def build_diffraction_plan_and_crystal(cls, data: Sample) -> Any:
-        if "anomalous" not in (details := (data.details or {})):
+        details = data.details or {}
+        support = build_support(details)
+        is_mx = "anomalous" in details
+
+        if not is_mx and support is None:
             return data
 
         new_data = SampleOut.model_validate(data, from_attributes=True).model_dump()
+        new_data["support"] = support
+
+        if not is_mx:
+            return new_data
 
         # This is an MX sample - we need to populate crystals and diffraction plans
         def clean(key: str) -> Any:

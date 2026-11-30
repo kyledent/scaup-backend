@@ -57,6 +57,7 @@ def test_create_push_to_external_db(client):
         "comments": None,
         "crystal": None,
         "diffractionPlan": None,
+        "support": None,
         "source": "eBIC-Scaup",
         "subLocation": None,
         "location": None,

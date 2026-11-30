@@ -1,3 +1,5 @@
+import json
+
 import pytest
 import responses
 from sqlalchemy import select, update
@@ -26,7 +28,7 @@ def test_push_unassigned(client):
 
     assert expeye_resp.calls[0].request.body == (
         b'{"comments": null, "source": "eBIC-Scaup", "subLocation": null, "location": null, "name": "Sample_02"'
-        b', "crystal": null, "diffractionPlan": null}'
+        b', "support": "Quantifoil copper, Holey carbon, 200 mesh, R 0.6/1", "crystal": null, "diffractionPlan": null}'
     )
 
 
@@ -91,3 +93,36 @@ def test_push_no_shipment(client):
     resp = client.post("/shipments/9999/push")
 
     assert resp.status_code == 404
+
+
+@pytest.mark.no_sample_response
+@pytest.mark.parametrize(
+    "details,expected_support",
+    [
+        (
+            {"supportMaterial": "Quantifoil gold", "foil": "Holey carbon", "mesh": "300", "hole": "R 1.2/1.3"},
+            "Quantifoil gold, Holey carbon, 300 mesh, R 1.2/1.3",
+        ),
+        (
+            {"foil": "Holey carbon + graphene oxide", "mesh": "400", "hole": ""},
+            "Holey carbon + graphene oxide, 400 mesh",
+        ),
+        # Field names used by the sample form before October 2024
+        (
+            {"foil": "Quantifoil copper", "film": "Holey carbon", "mesh": "200", "hole": "R 0.6/1"},
+            "Quantifoil copper, Holey carbon, 200 mesh, R 0.6/1",
+        ),
+        ({"buffer": "PBS"}, None),
+    ],
+)
+@responses.activate
+def test_push_grid_support(client, details, expected_support):
+    """Should send the grid's material, foil, mesh and hole size as the sample's support"""
+    expeye_resp = responses.post(f"{Config.ispyb_api.url}/containers/13/samples", json={"blSampleId": 1})
+
+    inner_db.session.execute(update(Sample).filter(Sample.id == 434).values({"details": details}))
+
+    resp = client.post("/shipments/97/push")
+
+    assert resp.status_code == 200
+    assert json.loads(expeye_resp.calls[0].request.body)["support"] == expected_support
