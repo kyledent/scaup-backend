@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 420" width="1240" height="420" role="img" aria-labelledby="t d">
+<title id="t">How SCAUP writes a grid&#x27;s support</title>
+<desc id="d">The material, foil, mesh and hole size from the sample form are joined into one line for BLSample.support. Records saved before the form renamed its fields in October 2024 are read with their old keys.</desc>
+<defs><marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#191919"/></marker><marker id="arrow-focus" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#257de0"/></marker><marker id="arrow-external" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8f98a5"/></marker><marker id="arrow-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7d8896"/></marker></defs>
+<rect width="1240" height="420" fill="#ffffff"/>
+<text x="30" y="34" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="bold" font-style="normal" fill="#191919" text-anchor="start">How SCAUP writes a grid&#x27;s support</text>
+<text x="30" y="56" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="normal" font-style="normal" fill="#5f6b7a" text-anchor="start">Sample details → BLSample.support, sent in every shipment push</text>
+<rect x="30" y="90" width="380" height="136" rx="6" fill="#ffffff" stroke="#7d8896" stroke-width="1.2"/>
+<text x="46" y="114" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" font-style="normal" fill="#191919" text-anchor="start">Sample form since 2024-10-11</text>
+<text x="46" y="138" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" font-style="normal" fill="#191919" text-anchor="start">supportMaterial: &quot;Quantifoil gold&quot;</text>
+<text x="46" y="158" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" font-style="normal" fill="#191919" text-anchor="start">foil: &quot;Holey carbon&quot;</text>
+<text x="46" y="178" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" font-style="normal" fill="#191919" text-anchor="start">mesh: &quot;300&quot;</text>
+<text x="46" y="198" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" font-style="normal" fill="#191919" text-anchor="start">hole: &quot;R 1.2/1.3&quot;</text>
+<rect x="30" y="240" width="380" height="136" rx="6" fill="#ffffff" stroke="#7d8896" stroke-width="1.2"/>
+<text x="46" y="264" font-family="Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" font-style="normal" fill="#191919" text-anchor="start">Saved before 2024-10-11 (not migrated)</text>
+<text x="46" y="288" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" font-style="normal" fill="#191919" text-anchor="start">foil: &quot;Quantifoil gold&quot;</text>
+<text x="394" y="288" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="italic" fill="#5f6b7a" text-anchor="end">the material</text>
+<text x="46" y="308" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" font-style="normal" fill="#191919" text-anchor="start">film: &quot;Holey carbon&quot;</text>
+<text x="394" y="308" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" font-style="italic" fill="#5f6b7a" text-anchor="end">the foil</text>
+<text x="46" y="328" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" font-style="normal" fill="#191919" text-anchor="start">mesh: &quot;300&quot;</text>
+<text x="46" y="348" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" font-style="normal" fill="#191919" text-anchor="start">hole: &quot;R 1.2/1.3&quot;</text>
+<rect x="500" y="160" width="300" height="160" rx="6" fill="#e8f1fc" stroke="#257de0" stroke-width="2.2"/>
+<text x="650.0" y="184" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" font-style="normal" fill="#191919" text-anchor="middle">build_support()</text>
+<text x="650.0" y="204" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" fill="#5f6b7a" text-anchor="middle">old keys used when &#x27;film&#x27; is present</text>
+<text x="650.0" y="220" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" fill="#5f6b7a" text-anchor="middle">blank fields left out</text>
+<text x="650.0" y="236" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" fill="#5f6b7a" text-anchor="middle">&#x27; mesh&#x27; after the mesh number</text>
+<text x="650.0" y="252" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" fill="#5f6b7a" text-anchor="middle">parts joined with &#x27;, &#x27;</text>
+<text x="650.0" y="268" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" fill="#5f6b7a" text-anchor="middle">no grid fields: null</text>
+<polyline points="410,160 455,160 455,220 498,220" fill="none" stroke="#191919" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+<polyline points="410,310 455,310 455,260 498,260" fill="none" stroke="#191919" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+<rect x="860" y="175" width="350" height="130" rx="6" fill="#ffffff" stroke="#7d8896" stroke-width="1.2"/>
+<text x="876" y="200" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" font-weight="bold" font-style="normal" fill="#191919" text-anchor="start">BLSample.support</text>
+<text x="876" y="228" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" font-style="normal" fill="#191919" text-anchor="start">&quot;Quantifoil gold, Holey carbon,</text>
+<text x="876" y="246" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" font-weight="normal" font-style="normal" fill="#191919" text-anchor="start"> 300 mesh, R 1.2/1.3&quot;</text>
+<text x="876" y="276" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" fill="#5f6b7a" text-anchor="start">up to 79 characters with today&#x27;s</text>
+<text x="876" y="292" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" font-style="normal" fill="#5f6b7a" text-anchor="start">options: needs the wider column</text>
+<polyline points="800,240 858,240" fill="none" stroke="#191919" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+</svg>
